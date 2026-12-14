@@ -497,6 +497,7 @@ mark {
             @apply .text-gray-100;
         }
     }
+    margin: "0 1em 0 0";
 }
 .slider-item {
     flex: 1 0 calc(100% - 3rem);
@@ -675,4 +676,95 @@ hide {
 
 .social-images img {
     height: 64px;
+}
+
+.kafelki {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5em 0;
+    @screen lg { // ten sam próg co przełączenie menu
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+.broszura-okladka {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 210 / 297; // A4
+        object-fit: cover;
+        margin: 0;
+        @apply .rounded-lg;
+        @apply .shadow-md;
+        transition: transform .15s, box-shadow .15s;
+    }
+    &:hover img, &:focus-visible img {
+        transform: translateY(-4px);
+        @apply .shadow-xl;
+    }
+    &:focus-visible {
+        outline: 3px solid theme('colors.indigo.600');
+        outline-offset: 4px;
+        @apply .rounded-lg;
+    }
+}
+.broszura-okno {
+    width: min(48rem, calc(100% - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    @apply .rounded-lg;
+    @apply .bg-white;
+    @apply .text-gray-900;
+    &::backdrop {
+        background: rgba(0, 0, 0, .6);
+    }
+    @include dark {
+        @apply .bg-gray-800;
+        @apply .text-gray-200;
+    }
+}
+.broszura-tresc {
+    padding: 1.5rem;
+    @screen lg {
+        padding: 2.5rem;
+    }
+    h2 {
+        margin-top: 0;
+        font-size: 1.5em;
+        padding-right: 2rem;
+    }
+    ul {
+        margin-top: 0;
+    }
+}
+.broszura-zamknij {
+    position: sticky;
+    top: .5rem;
+    float: right;
+    margin: .5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.75rem;
+    line-height: 1;
+    @apply .rounded-full;
+    &:hover {
+        @apply .bg-gray-200;
+    }
+    @include dark {
+        &:hover {
+            @apply .bg-gray-700;
+        }
+    }
+}
+body:has(.broszura-okno[open]) {
+    overflow: hidden; // bez przewijania strony pod oknem
 }

@@ -1,10 +1,20 @@
-# Materiały do pobrania
+# Broszury
 
-:::layout
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+
+Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+
+[Zamów](#){.przycisk}
+
+::::kafelki
+
+:::broszura
 
 ## Czy jestem trans? Niezbędnik wsparcia dla nastolatków.
 
 ![Okładka publikacji Czy jestem trans? Niezbędnik wsparcia dla nastolatków](/media/img/czyjestemtrans-okladka.jpg)
+
+[Pobierz](/media/docs/autorskie/czy-jestem-trans-2026.pdf){.przycisk}
 
 Przewodnik po transpłciowości i tranzycji przeznaczony dla osób nastoletnich – zarówno tych, które dopiero poszukują swojej tożsamości płciowej, jak i tych, które są już jej pewne, ale potrzebują wsparcia w kolejnych krokach. Publikacja stworzona we współpracy z Fundacją Magovox.
 
@@ -19,15 +29,13 @@ Publikację przygotowały dwie specjalizujące się w temacie transpłciowości 
 
 Publikację matronatem objęły Fundacja SEXED.PL, Fundacja Growspace, Fundacja „Transpłciowość w rodzinie”, Fundacja FEDERA, Fundacja Dziewczyny w Spektrum, Stowarzyszenie My, Rodzice, Stowarzyszenie Lambda Warszawa, Grupa Ponton, Grupa Stonewall oraz The Warsaw House Foundation. 
 
-Wysyłka egzemplarzy papierowych dostępna za pokryciem kosztów przesyłki. Zgłoszenia przyjmujemy przez [formularz](https://docs.google.com/forms/d/e/1FAIpQLScqj4-hK_a9xmqixOC4BDs7kaQWT2svARN_co4SMFMiZV7__g/viewform).
-
-[Pobierz!](/media/docs/autorskie/czy-jestem-trans-2026.pdf){.przycisk}
-
 :::
 
-:::layout
+:::broszura
 
 ## Moje dziecko jest trans. Niezbędnik wsparcia dla Ciebie i Twojego dziecka.
+
+[Pobierz](/media/docs/autorskie/moje-dziecko-jest-trans-2026.pdf){.przycisk}
 
 ![Okładka publikacji Moje dziecko jest trans. Niezbędnik wsparcia dla Ciebie i Twojego dziecka](/media/img/mojedzieckojesttrans-okladka.jpg)
 
@@ -43,17 +51,15 @@ Publikację przygotowały dwie specjalizujące się w temacie transpłciowości 
 
 Publikację matronatem objęły Fundacja SEXED.PL, Fundacja Growspace, Fundacja „Transpłciowość w rodzinie”, Fundacja FEDERA, Fundacja Dziewczyny w Spektrum, Stowarzyszenie My, Rodzice, Stowarzyszenie Lambda Warszawa, Grupa Ponton, Grupa Stonewall oraz The Warsaw House Foundation. 
 
-Wysyłka egzemplarzy papierowych dostępna za pokryciem kosztów przesyłki. Zgłoszenia przyjmujemy przez [formularz](https://docs.google.com/forms/d/e/1FAIpQLScqj4-hK_a9xmqixOC4BDs7kaQWT2svARN_co4SMFMiZV7__g/viewform).
-
-[Pobierz!](/media/docs/autorskie/moje-dziecko-jest-trans-2026.pdf){.przycisk}
-
 :::
 
-:::layout
+:::broszura
 
 ## Transpłciowość w mediach. Wytyczne dotyczące odpowiedzialnej pracy dziennikarskiej.
 
 ![Okładka publikacji "Transpłciowość w mediach. Wytyczne dotyczące odpowiedzialnej pracy dziennikarskiej."](/media/img/okladka-transplciowosc-w-mediach.png)
+
+[Pobierz](/media/docs/autorskie/Transplciowosc-w-Mediach.pdf){.przycisk}
 
 „Transpłciowość w mediach. Wytyczne dotyczące odpowiedzialnej pracy dziennikarskiej” to pierwsza tego typu publikacja w Polsce. Opierając się na kompetencjach kilkunastu osób dziennikarskich doświadczonych w tworzeniu materiałów o transpłciowości oraz ekspertyzie samych osób transpłciowych stworzyłyśmy kompendium wiedzy na każdą okazję.  
 
@@ -63,37 +69,37 @@ Publikacja jest w całości dostępna online na stronie [tranzycja.pl/transplcio
 
 Matronatu publikacji udzieliły m.in. Oko.Press, Krytyka Polityczna, Gazeta.pl, Amnesty International, Kampania Przeciw Homofobii, Miłość Nie Wyklucza i Fundacja Trans-fuzja.
 
-[Pobierz!](/media/docs/autorskie/Transplciowosc-w-Mediach.pdf){.przycisk}
-
 :::
 
-:::layout
+:::broszura
 
 ## Wsparcie medyczne osób transpłciowych. Poradnik dla lekarzy POZ.
 
 ![Okładka publikacji "Wsparcie medyczne osób transpłciowych. Poradnik dla lekarzy POZ."](/media/img/okladka-poradnik-dla-lekarzy-poz.png)
 
-Kompleksowy poradnik dla lekarzy POZ, ale także innych pracowników ochrony zdrowia, zajmujących się pielęgniarstwem, ratownictwem lub praktyką medyczną w ramach różnych specjalizacji. Znajdziesz w nim najistotniejsze informacje medyczne dotyczące opieki zdrowotnej nad osobami transpłciowymi, opracowane przez zespół tranzycji.pl oraz szerokie grono lekarzy i ekspertów.  
+[Pobierz](/media/docs/autorskie/poradnik-dla-lekarzy-poz.pdf){.przycisk}
+
+Kompleksowy poradnik dla lekarzy POZ, ale także innych pracowników ochrony zdrowia, zajmujących się pielęgniarstwem, ratownictwem lub praktyką medyczną w ramach różnych specjalizacji. Znajdziesz w nim najistotniejsze informacje medyczne dotyczące opieki zdrowotnej nad osobami transpłciowymi, opracowane przez zespół tranzycji.pl oraz szerokie grono lekarzy i ekspertów.
 
 W środku znajdziesz: 
 - wprowadzenie do tematu transpłciowości razem ze słowniczkiem oraz rysem historycznym; 
 - zbiór wskazówek dotyczących empatycznej i nietraumatyzującej opieki medycznej (dotyczących m.in. badań fizykalnych, dokumentacji czy używanego słownictwa); 
 - podstawowe informacje medyczne na temat terapii hormonalnych, stosowanych preparatów i powiązanych z nimi ryzyk medycznych; 
-- omówienie obszarów, w których lekarz Podstawowej Opieki Zdrowotnej może być szczególnie pomocny dla transpłciowej osoby pacjenckiej. 
+- omówienie obszarów, w których lekarz Podstawowej Opieki Zdrowotnej może być szczególnie pomocny dla transpłciowej osoby pacjenckiej.
 
-Poradnik będzie przydatny nie tylko dla lekarzy, ale również dla wszystkich osób, które szukają podstawowych, rzetelnych informacji na temat tranzycji medycznej.  
+Poradnik będzie przydatny nie tylko dla lekarzy, ale również dla wszystkich osób, które szukają podstawowych, rzetelnych informacji na temat tranzycji medycznej.
 
-Publikacja powstała we współpracy z Grupą Stonewall w ramach inkubatora „Włącznik Innowacji Społecznych”.   
-
-[Pobierz!](/media/docs/autorskie/poradnik-dla-lekarzy-poz.pdf){.przycisk}
+Publikacja powstała we współpracy z Grupą Stonewall w ramach inkubatora „Włącznik Innowacji Społecznych”.
 
 :::
 
-:::layout
+:::broszura
 
 ## Transpłciowa młodzież w szkole. Podstawy prawne w pytaniach i odpowiedziach.
 
 ![Okładka publikacji "Transpłciowa młodzież w szkole. Podstawy prawne w pytaniach i odpowiedziach."](/media/img/okladka-szkola-podstawy-prawne.png)
+
+[Pobierz](/media/docs/autorskie/szkola-podstawy-prawne.pdf){.przycisk}
 
 W tej broszurze znajdziesz opracowane przez Grupę Prawną Stowarzyszenia Lambda Warszawa odpowiedzi na na najczęstsze pytania związane z prawnymi aspektami obecności transpłciowej młodzieży w szkołach.
 
@@ -106,15 +112,15 @@ Poradnik będzie przydatny nie tylko dla nauczycieli, ale także samych uczniów
 
 Publikacja powstała we współpracy z Grupą Stonewall.   
 
-[Pobierz!](/media/docs/autorskie/szkola-podstawy-prawne.pdf){.przycisk}
-
 :::
 
-:::layout
+:::broszura
 
 ## Eksplorować do krwi. Analiza metod „terapii konwersyjnych” transpłciowości
 
 ![Okładka publikacji "Eksplorować do krwi"](/media/img/okladka-eksplorować-do-krwi.png)
+
+[Pobierz wersję polską](/media/docs/autorskie/eksplorować-do-krwi.pdf){.przycisk}[Pobierz wersję angielską](/media/docs/autorskie/exploring-till-they-bleed.pdf){.przycisk}
 
 Pierwsza publikacja w Polsce omawiająca współczesne postaci „terapii konwersyjnych” osób transpłciowych, przeznaczona zarówno dla specjalistów zajmujących się osobami transpłciowymi, jak i dziennikarzy oraz osób zainteresowanych problemami systemowej transfobii. 
 
@@ -124,17 +130,15 @@ W drugiej części raportu osoby autorskie prezentują konkretne metody stosowan
 
 Matronatu publikacji udzieliły m.in. Kampania Przeciw Homofobii, Miłość Nie Wyklucza, Grupa Stonewall, Instytut Splot oraz Pracownia Badań nad Historią i Tożsamościami LGBT+.
 
-[Pobierz!](/media/docs/autorskie/eksplorować-do-krwi.pdf){.przycisk}
-
-Angielska wersja językowa do ściągnięcia [TUTAJ](/media/docs/autorskie/exploring-till-they-bleed.pdf).
-
 :::
 
-:::layout
+:::broszura
 
 ## Trans/Praca. Poradnik dla pracowników
 
 ![Okładka publikacji "Trans/Praca. Poradnik dla pracowników"](/media/img/okladka-transpraca-poradnik-dla-pracownikow.png)
+
+[Pobierz](/media/docs/autorskie/transpraca-poradnik-dla-pracownikow.pdf){.przycisk}
 
 Pierwszy w Polsce poradnik poświęcony osobom transpłciowym na rynku pracy. Naszą publikację kierujemy właśnie do pracowników – poradnik przygotowuje do podjęcia pracy, objaśnia meandry prawa i pomaga w pracowym coming oucie. 
 
@@ -149,15 +153,15 @@ Poradnik kierujemy przede wszystkim do młodych osób trans dopiero zaczynający
 
 Publikacja wydana we współpracy z Grupą Stonewall. 
 
-[Pobierz!](/media/docs/autorskie/transpraca-poradnik-dla-pracownikow.pdf){.przycisk}
-
 :::
 
-:::layout
+:::broszura
 
 ## Trans/Praca. Poradnik dla pracodawców
 
 ![Okładka publikacji "Trans/Praca. Poradnik dla pracodawcow"](/media/img/okladka-transpraca-poradnik-dla-pracodawcow.png)
+
+[Pobierz](/media/docs/autorskie/transpraca-poradnik-dla-pracodawcow.pdf){.przycisk}
 
 Poradnik przygotowaliśmy z myślą o osobach, które zatrudniają transpłciowych pracowników lub są odpowiedzialne za tworzenie inkluzywnego, przyjaznego miejsca pracy. Będzie przydatny przede wszystkim dla managerów, kierowników, pracowników działów kadrowych i HR, a także szkoleniowców związanych z branżą HR, koncentrujących się na DE&I i pomagających organizacjom tworzyć różnorodne, włączające procedury i struktury.
 
@@ -169,18 +173,18 @@ Znajdziecie w nim:
 
 Publikacja wydana we współpracy z Grupą Stonewall. 
 
-[Pobierz!](/media/docs/autorskie/transpraca-poradnik-dla-pracodawcow.pdf){.przycisk}
-
 :::
 
-:::layout
+:::broszura
 
-## Ulotka "Pierwsze kroki w tranzycji medycznej"{.md:mt-56}
+## Ulotka "Pierwsze kroki w tranzycji medycznej"
 
 ![Pierwsza strona ulotki "Pierwsze kroki w tranzycji medycznej"](/media/img/okladka-pierwsze-kroki-ulotka.png)
 
-Szukasz podstawowych informacji dotyczących tranzycji medycznej? Ta ulotka jest dla ciebie! Znajdziesz w niej podstawowe informacje na temat diagnostyki niezgodności płciowej w Polsce oraz efektów terapii hormonalnych. Możesz z niej skorzystać jak ze ściągi z najważniejszymi informacjami przekazywanymi np. w trakcie wizyt psychologicznych czy lekarskich. Znajdziesz tu także planer tranzycji, w którym możesz rozpisać swoją własną ścieżkę, oraz zbiór organizacji pomocowych, do których możesz się zwrócić, jeśli potrzebujesz wsparcia.  
+[Pobierz](/media/docs/autorskie/pierwsze-kroki-ulotka.pdf){.przycisk}
 
-[Pobierz!](/media/docs/autorskie/pierwsze-kroki-ulotka.pdf){.przycisk}
+Szukasz podstawowych informacji dotyczących tranzycji medycznej? Ta ulotka jest dla ciebie! Znajdziesz w niej podstawowe informacje na temat diagnostyki niezgodności płciowej w Polsce oraz efektów terapii hormonalnych. Możesz z niej skorzystać jak ze ściągi z najważniejszymi informacjami przekazywanymi np. w trakcie wizyt psychologicznych czy lekarskich. Znajdziesz tu także planer tranzycji, w którym możesz rozpisać swoją własną ścieżkę, oraz zbiór organizacji pomocowych, do których możesz się zwrócić, jeśli potrzebujesz wsparcia.
 
 :::
+
+::::

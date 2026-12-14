@@ -82,7 +82,7 @@ return $yaml_config + [
                 '/krok-po-kroku' => 'Krok po kroku',
                 '/publikacje' => 'Publikacje',
                 '/#faq' => 'FAQ',
-                '/strony/do-pobrania' => 'Do pobrania',
+                '/strony/broszury' => 'Broszury',
                 '/mapa' => '*Mapa',
                 '/wsparcie' => '*Wesprzyj nas!'
             ],
