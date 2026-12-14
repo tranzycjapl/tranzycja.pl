@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
  * Pierwszy obrazek w bloku staje się okładką na kaflu, cała reszta treści
  * (nagłówek, opis, przycisk pobierania) trafia do okna <dialog>.
  */
-class Brochure extends Alert
+class Booklet extends Alert
 {
     function renderDefault(array &$tokens, int $idx, object $options, ?object $env, $slf): string
     {

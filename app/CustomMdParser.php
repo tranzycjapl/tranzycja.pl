@@ -3,7 +3,7 @@
 namespace App;
 
 use App\ContentHelpers\{EmbedVideos, InsertFooter, InsertMeta, InsertTOC, RemoveOrphans};
-use App\Markdown\{Alert, Attributes, Brochure, Footnote, Spoiler, Wrapper};
+use App\Markdown\{Alert, Attributes, Booklet, Footnote, Spoiler, Wrapper};
 use Illuminate\Container\Container;
 use Illuminate\Support\Str;
 use Kaoken\MarkdownIt\MarkdownIt;
@@ -58,7 +58,7 @@ class CustomMdParser implements MarkdownParser
             ->plugin(new Alert, 'danger')       // :::danger
             ->plugin(new Alert, 'layout')       // :::layout
             ->plugin(new Wrapper, 'kafelki')    // ::::kafelki
-            ->plugin(new Brochure, 'broszura')  // :::broszura
+            ->plugin(new Booklet, 'broszura')  // :::broszura
             ->plugin(new Spoiler, 'spoiler')    // :::spoiler
             ->plugin(new Footnote)              // [^1]
             ->plugin(new Attributes)            // {.class}
