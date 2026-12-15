@@ -18,6 +18,17 @@ if (toc && window.matchMedia('(min-width: 1024px)').matches) {
 
 document.querySelectorAll('.broszura-okno').forEach(dialog => {
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
+    new MutationObserver(() => {
+        if (dialog.open && !(window.history.state && window.history.state.broszura)) {
+            window.history.pushState({ broszura: true }, '')
+        }
+    }).observe(dialog, { attributes: true, attributeFilter: ['open'] })
+    dialog.addEventListener('close', () => {
+        if (window.history.state && window.history.state.broszura) window.history.back()
+    })
+})
+window.addEventListener('popstate', () => {
+    document.querySelectorAll('.broszura-okno[open]').forEach(dialog => dialog.close())
 })
 if (!('command' in HTMLButtonElement.prototype)) {
     document.addEventListener('click', e => {

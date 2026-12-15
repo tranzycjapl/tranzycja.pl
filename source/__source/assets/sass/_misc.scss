@@ -684,7 +684,7 @@ hide {
     gap: 1rem;
     margin: 1.5em 0;
     @screen lg { // ten sam próg co przełączenie menu
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.5rem;
     }
 }
