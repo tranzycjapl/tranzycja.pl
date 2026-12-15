@@ -78,6 +78,51 @@
             @yield('body')
         </div>
 
+        {{-- koszyk: pływająca ikona (pokazywana z JS, gdy koszyk nie jest pusty) --}}
+        <a href="/zamow/" class="koszyk-ikona" hidden aria-label="Koszyk">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            <span class="koszyk-licznik" aria-hidden="true">0</span>
+            <span class="koszyk-tip" aria-hidden="true"><span class="koszyk-tip-tekst">Kliknij, aby przejść do podsumowania</span></span>
+        </a>
+        <div class="koszyk-komunikat" aria-live="polite" id="koszyk-komunikat"></div>
+
+        <dialog id="okno-ilosc" class="okno-male" closedby="any" aria-labelledby="okno-ilosc-naglowek">
+            <form method="dialog" class="okno-male-tresc">
+                <h2 id="okno-ilosc-naglowek">Ile egzemplarzy?</h2>
+                <p class="okno-male-tytul" data-pole="tytul"></p>
+                <div class="licznik-ilosci">
+                    <button type="button" class="licznik-przycisk" data-krok="-1" aria-label="Mniej">−</button>
+                    <input type="number" name="ilosc" min="1" value="1" inputmode="numeric" aria-label="Liczba egzemplarzy">
+                    <button type="button" class="licznik-przycisk" data-krok="1" aria-label="Więcej">+</button>
+                </div>
+                <div class="okno-male-przyciski">
+                    <button type="submit" class="przycisk" value="dodaj">Dodaj do koszyka</button>
+                    <button type="submit" class="przycisk przycisk-drugorzedny" value="anuluj" formnovalidate>Anuluj</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="okno-powiadom" class="okno-male" closedby="any" aria-labelledby="okno-powiadom-naglowek">
+            <form class="okno-male-tresc">
+                <h2 id="okno-powiadom-naglowek">Powiadom, gdy będzie dostępne</h2>
+                <p class="okno-male-tytul" data-pole="tytul"></p>
+                <div data-pole="formularz">
+                    <label for="powiadom-email">Adres e-mail</label>
+                    <input type="email" id="powiadom-email" name="email" required autocomplete="email">
+                    <div class="okno-male-przyciski">
+                        <button type="submit" class="przycisk">Powiadom mnie</button>
+                        <button type="button" class="przycisk przycisk-drugorzedny" data-akcja="zamknij">Anuluj</button>
+                    </div>
+                </div>
+                <div data-pole="podziekowanie" hidden>
+                    <p>Dziękujemy! Damy znać, gdy publikacja będzie dostępna.</p>
+                    <div class="okno-male-przyciski">
+                        <button type="button" class="przycisk" data-akcja="zamknij">Zamknij</button>
+                    </div>
+                </div>
+            </form>
+        </dialog>
+
         <script src="{{ mix('js/main.js', 'assets/build') }}"></script>
         <script src="{{ mix('js/i18n/index.js', 'assets/build') }}"></script>
         <script src="{{ mix('js/search/index.js', 'assets/build') }}"></script>

@@ -1,5 +1,6 @@
 import smoothscroll from 'smoothscroll-polyfill';
 import 'smoothscroll-anchor-polyfill';
+import './koszyk';
 
 smoothscroll.polyfill();
 
