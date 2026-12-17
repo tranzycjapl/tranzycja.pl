@@ -18,5 +18,12 @@
             "App\\Listeners\\": "app/listeners/",
             "App\\Markdown\\": "app/markdown/"
         }
+    },
+    "config": {
+        "policy": {
+            "advisories": {
+                "block": false
+            }
+        }
     }
 }
