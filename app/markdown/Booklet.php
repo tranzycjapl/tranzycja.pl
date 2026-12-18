@@ -5,7 +5,7 @@ namespace App\Markdown;
 use Illuminate\Support\Str;
 
 /**
- * :::broszura id=… url=… [stan=N] – kafel z okładką i przyciskami „Więcej”, „Pobierz”, „Zamów”.
+ * :::broszura id=… url=… [stan=N] – kafel z okładką, skrótem z linkiem „Więcej »” i przyciskami „Pobierz”, „Zamów”.
  *
  * Pierwszy obrazek w bloku staje się okładką na kaflu, cała reszta treści
  * (tytuł, opis) trafia do okna <dialog>, otwieranego okładką lub „Więcej”.
@@ -91,15 +91,16 @@ class Booklet extends Alert
         $id = 'okno-' . Str::slug($title);
         $e  = fn($s) => htmlspecialchars($s, ENT_QUOTES);
 
-        // przyciski na kaflu: Więcej + (Pobierz, Zamów) dla każdego wariantu;
+        // przyciski na kaflu: (Pobierz, Zamów) dla każdego wariantu, „Więcej »” na końcu skrótu;
         // widoczny jest tylko wariant wybrany w menu; bez wariantów zostaje
         // puste miejsce tej samej wysokości, żeby kafle miały jednakowy rozmiar
         $select = '<div class="broszura-wybor-miejsce" aria-hidden="true"></div>';
-        $tile = '<button type="button" class="przycisk przycisk-drugorzedny" commandfor="' . $id . '" command="show-modal" aria-haspopup="dialog">Więcej</button>';
+        $tile = '';
+        $more = '<button type="button" class="broszura-wiecej" commandfor="' . $id . '" command="show-modal" aria-haspopup="dialog">Więcej&nbsp;»</button>';
 
         if ($variants) {
             $buttons = '<div class="broszura-warianty">';
-            // menu jak wybór języka/motywu w nagłówku (hover-trigger + radio-label)
+            // menu otwierane kliknięciem (broszury.js), opcje jako radio + label
             $labels = array_map(fn($n, $v) => Str::ucfirst($v['nazwa'] ?? 'wariant ' . ($n + 1)), array_keys($variants), $variants);
             $options = '';
             foreach ($variants as $n => $v) {
@@ -114,12 +115,12 @@ class Booklet extends Alert
                 $tile .= $this->buttons($v, $vTitle, $e, true, $n);
             }
             $buttons .= '</div>';
-            $select = '<div class="broszura-wybor hover-trigger">'
-                . '<button type="button" class="broszura-wybor-przycisk" aria-haspopup="true" aria-label="Wariant publikacji: ' . $e($title) . '">'
+            $select = '<div class="broszura-wybor">'
+                . '<button type="button" class="broszura-wybor-przycisk" aria-haspopup="true" aria-expanded="false" aria-label="Wariant publikacji: ' . $e($title) . '">'
                 . '<span data-pole="wariant">' . $e($labels[0]) . '</span>'
                 . '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>'
                 . '</button>'
-                . '<div class="broszura-wybor-menu hover-target" role="menu">' . $options . '</div>'
+                . '<div class="broszura-wybor-menu" role="menu">' . $options . '</div>'
                 . '</div>';
         } else {
             $buttons = $this->buttons($main, $title, $e);
@@ -139,7 +140,7 @@ class Booklet extends Alert
         <img src="{$e($src)}" alt="{$e($alt)}" loading="lazy">
         </button>
         <p class="broszura-tytul">{$e($title)}</p>
-        <p class="broszura-skrot">{$e($short)}</p>
+        <p class="broszura-skrot">{$e($short)} $more</p>
         $select
         <div class="broszura-akcje">$tile</div>
         <dialog id="$id" class="broszura-okno" closedby="any">
@@ -176,7 +177,7 @@ class Booklet extends Alert
         $url   = $p['url'] ?? null;
         $stan  = isset($p['stan']) ? (int) $p['stan'] : null;
 
-        $html = $url ? '<a href="' . $e($url) . '" class="przycisk">Pobierz</a>' : '';
+        $html = $url ? '<a href="' . $e($url) . '" class="przycisk" target="_blank" rel="noopener">Pobierz</a>' : '';
 
         if ($pubId) {
             $html .= '<button type="button" class="przycisk broszura-zamow" data-akcja="zamow"' . ($stan === 0 ? ' hidden' : '') . '>' . ($short ? 'Zamów' : 'Zamów wersję fizyczną') . '</button>'

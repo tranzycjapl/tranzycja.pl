@@ -35,9 +35,38 @@ if (!('command' in HTMLButtonElement.prototype)) {
 
 /* --- wybór wariantu na kaflu --- */
 
-// pokazuje przyciski wybranego wariantu
-// (menu jak wybór języka/motywu w nagłówku: radio + label)
+// menu otwiera się tylko kliknięciem przycisku (nie na hover/focus);
+// zamyka je wybór opcji, klik poza menu, Escape albo wyjście z niego Tabem.
+// Pokazuje przyciski wybranego wariantu (opcje: radio + label).
 document.querySelectorAll('.broszura-wybor').forEach(wybor => {
+    const przycisk = wybor.querySelector('.broszura-wybor-przycisk')
+    const ustaw = otwarte => {
+        wybor.classList.toggle('otwarte', otwarte)
+        przycisk.setAttribute('aria-expanded', otwarte)
+    }
+    przycisk.addEventListener('click', e => {
+        const otwarte = !wybor.classList.contains('otwarte')
+        ustaw(otwarte)
+        // z klawiatury (detail === 0) fokus od razu na zaznaczoną opcję
+        if (otwarte && e.detail === 0) wybor.querySelector('input:checked').focus()
+    })
+    document.addEventListener('click', e => { if (!wybor.contains(e.target)) ustaw(false) })
+    wybor.addEventListener('keydown', e => {
+        const zamknij = e.key === 'Escape' || (e.key === 'Enter' && e.target.matches('input'))
+        if (zamknij && wybor.classList.contains('otwarte')) {
+            e.preventDefault()
+            e.stopPropagation() // nie zamykaj przy okazji otwartego okna
+            ustaw(false)
+            przycisk.focus()
+        }
+    })
+    // wyjście z menu Tabem (nie focusout – kliknięcie w label przenosi fokus
+    // na kontener strony i zamknęłoby menu, zanim radio zostanie zaznaczone)
+    wybor.addEventListener('keydown', e => {
+        if (e.key === 'Tab') {
+            setTimeout(() => { if (!wybor.contains(document.activeElement)) ustaw(false) })
+        }
+    })
     const pokaz = () => {
         const zaznaczony = wybor.querySelector('input:checked')
         if (!zaznaczony) return
@@ -45,10 +74,17 @@ document.querySelectorAll('.broszura-wybor').forEach(wybor => {
         wybor.closest('.broszura').querySelectorAll('.broszura-akcje [data-wariant]')
             .forEach(p => { p.hidden = p.dataset.wariant !== zaznaczony.value })
     }
-    wybor.addEventListener('change', () => {
-        pokaz()
-        document.activeElement.blur() // zamyka menu otwarte przez :focus-within
+    // kliknięcie opcji zamyka menu (po zaznaczeniu radia, stąd setTimeout);
+    // strzałki na klawiaturze tylko przełączają
+    wybor.querySelector('.broszura-wybor-menu').addEventListener('click', e => {
+        if (e.target.closest('label')) {
+            setTimeout(() => {
+                ustaw(false)
+                przycisk.focus()
+            })
+        }
     })
+    wybor.addEventListener('change', pokaz)
     pokaz() // przeglądarka mogła przywrócić wybór po odświeżeniu
 })
 

@@ -80,19 +80,50 @@
         @apply .text-indigo-200;
     }
 }
+// skrót bez przycinania – inaczej „Więcej »” na końcu mogłoby zniknąć;
+// min. 4 linie, a w rzędzie kafle i tak się wyrównują (przyciski na dole)
 .broszura-skrot {
-    @include broszura-linie(4, 1.4);
+    line-height: 1.4;
+    min-height: 4 * 1.4em;
+    margin: 0;
     @apply .text-xs;
     @apply .text-gray-700;
     @include dark {
         @apply .text-gray-400;
     }
 }
+.broszura-wiecej {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    white-space: nowrap;
+    @apply .font-semibold;
+    @apply .text-indigo-700;
+    &:hover {
+        text-decoration: underline;
+    }
+    &:focus-visible {
+        outline: 2px solid theme('colors.indigo.600');
+        outline-offset: 2px;
+        @apply .rounded;
+    }
+    @include dark {
+        @apply .text-indigo-300;
+    }
+}
+// wybór wariantu (lub puste miejsce) razem z przyciskami przy dolnej krawędzi
+// kafla – nadmiar miejsca w wyższym rzędzie idzie nad wybór, a nie pod niego
+.broszura-wybor-miejsce, .broszura-wybor {
+    margin-top: auto;
+}
 .broszura-wybor-miejsce {
     height: 2rem;
 }
-// wybór wariantu – ten sam wzorzec co wybór języka/motywu w nagłówku
-// (.hover-trigger/.hover-target, menu z :checked + .radio-label)
+// wybór wariantu – menu otwierane tylko kliknięciem (klasa .otwarte, broszury.js),
+// opcje z :checked + .radio-label jak w wyborze języka/motywu w nagłówku
 .broszura-wybor {
     position: relative;
     height: 2rem;
@@ -143,7 +174,8 @@
     @include dark {
         @apply .bg-gray-800;
     }
-    .hover-trigger:hover > &, .hover-trigger:focus-within > & {
+    display: none;
+    .broszura-wybor.otwarte > & {
         display: flex;
     }
 }
@@ -181,11 +213,9 @@
     }
 }
 .broszura-akcje {
-    margin-top: auto; // przyciski przy dolnej krawędzi kafla
-    // równe kolumny niezależne od napisów (ukryte przyciski nie zajmują kolumny)
+    // każdy przycisk na pół szerokości kafla (ukryte nie zajmują miejsca)
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .375rem;
     .broszura-przyciski {
         display: contents;

@@ -12,7 +12,7 @@ Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, ad
 
 ### Czy jestem trans? Niezbędnik wsparcia dla nastolatków.
 
-skrót: Przewodnik po transpłciowości i tranzycji dla osób nastoletnich – tych, które szukają swojej tożsamości, i tych, które potrzebują wsparcia w kolejnych krokach.
+skrót: Przewodnik po transpłciowości dla osób nastoletnich – tych, które szukają swojej tożsamości, i tych, które potrzebują wsparcia w kolejnych krokach.
 
 ![Okładka publikacji Czy jestem trans? Niezbędnik wsparcia dla nastolatków](/media/img/czyjestemtrans-okladka.jpg)
 
@@ -97,7 +97,7 @@ Publikacja powstała we współpracy z Grupą Stonewall w ramach inkubatora „W
 
 ### Transpłciowa młodzież w szkole. Podstawy prawne w pytaniach i odpowiedziach.
 
-skrót: Odpowiedzi Grupy Prawnej Stowarzyszenia Lambda Warszawa na najczęstsze pytania o prawa transpłciowej młodzieży w szkole.
+skrót: Odpowiedzi osób prawniczych na najczęstsze pytania o prawa transpłciowej młodzieży w szkole.
 
 ![Okładka publikacji "Transpłciowa młodzież w szkole. Podstawy prawne w pytaniach i odpowiedziach."](/media/img/okladka-szkola-podstawy-prawne.png)
 
