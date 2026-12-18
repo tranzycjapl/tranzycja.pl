@@ -1,27 +1,6 @@
 // Broszury: kafle (:::broszura / ::::kafelki), okno z opisem, wybór wariantu,
 // koszyk i jego okienka. Markup: app/markdown/Booklet.php, layouts/master_pl.blade.php.
 
-/* --- przyciski i warianty w oknie z opisem --- */
-.broszura-przyciski {
-    margin-bottom: .75em;
-}
-.broszura-warianty {
-    margin-bottom: 1.5em;
-}
-.broszura-wariant {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 1rem;
-    .broszura-przyciski {
-        margin: 0;
-    }
-}
-.broszura-wariant-nazwa {
-    min-width: 9rem;
-    font-weight: 600;
-}
-
 /* --- kafle --- */
 .kafelki {
     display: grid;

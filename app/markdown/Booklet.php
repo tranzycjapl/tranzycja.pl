@@ -7,10 +7,10 @@ use Illuminate\Support\Str;
 /**
  * :::broszura id=… url=… [stan=N] – kafel z okładką, skrótem z linkiem „Więcej »” i przyciskami „Pobierz”, „Zamów”.
  *
- * Pierwszy obrazek w bloku staje się okładką na kaflu, cała reszta treści
- * (tytuł, opis) trafia do okna <dialog>, otwieranego okładką lub „Więcej”.
- * Pod tytułem w oknie także renderowane są przyciski „Pobierz” i „Zamów wersję fizyczną”.
- * Przy kilku wariantach na kaflu pojawia się <select> przełączający przyciski.
+ * Pierwszy obrazek w bloku staje się okładką na kaflu, a nagłówek – tytułem kafla.
+ * Okno <dialog> („Więcej o publikacji”, otwierane okładką lub „Więcej”) zawiera
+ * tylko opis: nagłówek ma w nim stały tekst, przyciski są wyłącznie na kaflu.
+ * Przy kilku wariantach na kaflu pojawia się menu przełączające przyciski.
  *
  * Parametry (w tagu albo w linii wariantu):
  * - id    – stały identyfikator, używany przez koszyk i do powiązania z API;
@@ -43,14 +43,18 @@ class Booklet extends Alert
         $variants = [];
 
         $title = $src = $alt = $short = '';
-        $headingClose = null;
         $close = 'container_' . $this->name . '_close';
 
         for ($i = $idx + 1; $i < count($tokens) && $tokens[$i]->type !== $close; $i++) {
             $t = $tokens[$i];
             if (!$title && $t->type === 'heading_open') {
                 $title = $tokens[$i + 1]->content;
-                $headingClose = $tokens[$i + 2];
+                // w oknie zamiast tytułu stały tekst; dzieci zostają, bo z nich
+                // heading_open (CustomMdParser) liczy id nagłówka i wpis do spisu treści
+                $tokens[$i + 1]->type = 'html_block';
+                $tokens[$i + 1]->content = 'Więcej o publikacji';
+                $i++;
+                continue;
             }
             if ($t->type !== 'inline') {
                 continue;
@@ -101,22 +105,16 @@ class Booklet extends Alert
         $moreButton = '<button type="button" class="przycisk przycisk-drugorzedny broszura-wiecej-przycisk" commandfor="' . $id . '" command="show-modal" aria-haspopup="dialog">Więcej</button>';
 
         if ($variants) {
-            $buttons = '<div class="broszura-warianty">';
             // menu otwierane kliknięciem (broszury.js), opcje jako radio + label
             $labels = array_map(fn($n, $v) => Str::ucfirst($v['nazwa'] ?? 'wariant ' . ($n + 1)), array_keys($variants), $variants);
             $options = '';
             foreach ($variants as $n => $v) {
                 $name = $v['nazwa'] ?? '';
                 $vTitle = $name ? "$title – $name" : $title;
-                $buttons .= '<div class="broszura-wariant">'
-                    . ($name ? '<span class="broszura-wariant-nazwa">' . $e(Str::ucfirst($name)) . '</span>' : '')
-                    . $this->buttons($v, $vTitle, $e)
-                    . '</div>';
                 $options .= '<input class="broszura-wybor-radio" type="radio" name="' . $id . '-wariant" id="' . $id . '-wariant-' . $n . '" value="' . $n . '"' . ($n === 0 ? ' checked' : '') . '>'
                     . '<label for="' . $id . '-wariant-' . $n . '" class="radio-label broszura-wybor-opcja" role="menuitemradio">' . $e($labels[$n]) . '</label>';
                 $tile .= $this->buttons($v, $vTitle, $e, true, $n);
             }
-            $buttons .= '</div>';
             $select = '<div class="broszura-wybor">'
                 . '<button type="button" class="broszura-wybor-przycisk" aria-haspopup="true" aria-expanded="false" aria-label="Wariant publikacji: ' . $e($title) . '">'
                 . '<span data-pole="wariant">' . $e($labels[0]) . '</span>'
@@ -125,15 +123,7 @@ class Booklet extends Alert
                 . '<div class="broszura-wybor-menu" role="menu">' . $options . '</div>'
                 . '</div>';
         } else {
-            $buttons = $this->buttons($main, $title, $e);
             $tile .= $this->buttons($main, $title, $e, true);
-        }
-
-        // przyciski lądują tuż pod tytułem
-        if ($headingClose) {
-            $headingClose->type = 'html_block';
-            $headingClose->content = "</{$headingClose->tag}>\n$buttons\n";
-            $buttons = '';
         }
 
         return <<<HTML
@@ -148,10 +138,9 @@ class Booklet extends Alert
         $moreButton
         <div class="broszura-akcje">$tile</div>
         </div>
-        <dialog id="$id" class="broszura-okno" closedby="any">
+        <dialog id="$id" class="broszura-okno" closedby="any" aria-label="Więcej o publikacji: {$e($title)}">
         <button type="button" class="broszura-zamknij" commandfor="$id" command="close" aria-label="Zamknij">×</button>
         <div class="broszura-tresc">
-        $buttons
 
         HTML;
     }

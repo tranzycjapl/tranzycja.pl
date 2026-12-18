@@ -5,21 +5,39 @@
 
 /* --- okno z opisem --- */
 
-// klik w tło zamyka okno; otwarte okno dodaje wpis do historii,
-// żeby „wstecz” (np. gest na telefonie) zamykało okno zamiast opuszczać stronę
+// klik w tło zamyka okno
 document.querySelectorAll('.broszura-okno').forEach(dialog => {
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
+})
+
+/* --- „wstecz” zamyka okna --- */
+
+// Każde otwarte okno (.broszura-okno i małe okna z koszyk.js) dodaje wpis do historii,
+// żeby „wstecz” (np. gest na telefonie) zamykało okno zamiast opuszczać stronę.
+// Okna bywają zagnieżdżone („Powiadom” otwarte z okna z opisem), dlatego wpis
+// pamięta głębokość, a „wstecz” zamyka tylko okna powyżej niej.
+const otwarteOkna = []
+const glebokoscHistorii = () => (window.history.state && window.history.state.okno) || 0
+
+document.querySelectorAll('.broszura-okno, .okno-male').forEach(dialog => {
     new MutationObserver(() => {
-        if (dialog.open && !(window.history.state && window.history.state.broszura)) {
-            window.history.pushState({ broszura: true }, '')
+        if (dialog.open && !otwarteOkna.includes(dialog)) {
+            otwarteOkna.push(dialog)
+            window.history.pushState({ okno: otwarteOkna.length }, '')
         }
     }).observe(dialog, { attributes: true, attributeFilter: ['open'] })
+    // zamknięte inaczej niż „wstecz” (×, Esc, tło, przycisk) – zdejmij jego wpis z historii
     dialog.addEventListener('close', () => {
-        if (window.history.state && window.history.state.broszura) window.history.back()
+        const i = otwarteOkna.indexOf(dialog)
+        if (i === -1) return
+        otwarteOkna.splice(i)
+        const nadmiar = glebokoscHistorii() - otwarteOkna.length
+        if (nadmiar > 0) window.history.go(-nadmiar)
     })
 })
 window.addEventListener('popstate', () => {
-    document.querySelectorAll('.broszura-okno[open]').forEach(dialog => dialog.close())
+    const glebokosc = glebokoscHistorii()
+    while (otwarteOkna.length > glebokosc) otwarteOkna.pop().close()
 })
 
 // polyfill dla przeglądarek bez Invoker Commands (commandfor/command)

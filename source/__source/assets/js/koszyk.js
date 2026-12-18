@@ -123,7 +123,6 @@ const oknoPowiadom = document.getElementById('okno-powiadom')
 function otworzOknoPowiadomienia(broszura) {
     const formularz = oknoPowiadom.querySelector('[data-pole="formularz"]')
     const podziekowanie = oknoPowiadom.querySelector('[data-pole="podziekowanie"]')
-    oknoPowiadom.querySelector('[data-pole="tytul"]').textContent = broszura.dataset.tytul
     oknoPowiadom.dataset.id = broszura.dataset.id
     formularz.hidden = false
     podziekowanie.hidden = true

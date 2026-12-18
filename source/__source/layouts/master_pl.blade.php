@@ -105,8 +105,8 @@
         <dialog id="okno-powiadom" class="okno-male" closedby="any" aria-labelledby="okno-powiadom-naglowek">
             <form class="okno-male-tresc">
                 <h2 id="okno-powiadom-naglowek">Powiadom, gdy będzie dostępne</h2>
-                <p class="okno-male-tytul" data-pole="tytul"></p>
                 <div data-pole="formularz">
+                    <p class="okno-male-tytul">Niestety, nakład tej publikacji został wyczerpany i nie jest ona obecnie dostępna w formie fizycznej. Możesz podać swój adres email, aby uzyskać od nas powiadomienie o jej wznowieniu.</p>
                     <label for="powiadom-email">Adres e-mail</label>
                     <input type="email" id="powiadom-email" name="email" required autocomplete="email">
                     <div class="okno-male-przyciski">
