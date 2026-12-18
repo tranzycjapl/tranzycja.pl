@@ -676,3 +676,18 @@ hide {
 .social-images img {
     height: 64px;
 }
+
+// Logotypy z wariantami dla motywu jasnego i ciemnego
+// Nie mylić z .logo-dark (kolor ścieżek logo w menu.blade.php).
+.logo-theme-light {
+    display: inline;
+    @include dark {
+        display: none;
+    }
+}
+.logo-theme-dark {
+    display: none;
+    @include dark {
+        display: inline;
+    }
+}
