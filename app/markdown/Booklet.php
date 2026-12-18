@@ -97,6 +97,8 @@ class Booklet extends Alert
         $select = '<div class="broszura-wybor-miejsce" aria-hidden="true"></div>';
         $tile = '';
         $more = '<button type="button" class="broszura-wiecej" commandfor="' . $id . '" command="show-modal" aria-haspopup="dialog">Więcej&nbsp;»</button>';
+        // na mobilnych zamiast linku w skrócie: przycisk obok wyboru wariantu
+        $moreButton = '<button type="button" class="przycisk przycisk-drugorzedny broszura-wiecej-przycisk" commandfor="' . $id . '" command="show-modal" aria-haspopup="dialog">Więcej</button>';
 
         if ($variants) {
             $buttons = '<div class="broszura-warianty">';
@@ -141,8 +143,11 @@ class Booklet extends Alert
         </button>
         <p class="broszura-tytul">{$e($title)}</p>
         <p class="broszura-skrot">{$e($short)} $more</p>
+        <div class="broszura-dol">
         $select
+        $moreButton
         <div class="broszura-akcje">$tile</div>
+        </div>
         <dialog id="$id" class="broszura-okno" closedby="any">
         <button type="button" class="broszura-zamknij" commandfor="$id" command="close" aria-label="Zamknij">×</button>
         <div class="broszura-tresc">
