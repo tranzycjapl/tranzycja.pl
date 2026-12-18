@@ -12,6 +12,8 @@ Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, ad
 
 ### Czy jestem trans? Niezbędnik wsparcia dla nastolatków.
 
+skrót: Przewodnik po transpłciowości i tranzycji dla osób nastoletnich – tych, które szukają swojej tożsamości, i tych, które potrzebują wsparcia w kolejnych krokach.
+
 ![Okładka publikacji Czy jestem trans? Niezbędnik wsparcia dla nastolatków](/media/img/czyjestemtrans-okladka.jpg)
 
 Przewodnik po transpłciowości i tranzycji przeznaczony dla osób nastoletnich – zarówno tych, które dopiero poszukują swojej tożsamości płciowej, jak i tych, które są już jej pewne, ale potrzebują wsparcia w kolejnych krokach. Publikacja stworzona we współpracy z Fundacją Magovox.
@@ -33,6 +35,8 @@ Publikację matronatem objęły Fundacja SEXED.PL, Fundacja Growspace, Fundacja 
 
 ### Moje dziecko jest trans. Niezbędnik wsparcia dla Ciebie i Twojego dziecka.
 
+skrót: Kompendium wiedzy dla rodziców transpłciowych osób niepełnoletnich – odpowiedzi na mity i lęki oraz porady, jak wspierać dziecko w tranzycji.
+
 ![Okładka publikacji Moje dziecko jest trans. Niezbędnik wsparcia dla Ciebie i Twojego dziecka](/media/img/mojedzieckojesttrans-okladka.jpg)
 
 Kompendium wiedzy o transpłciowości przeznaczone dla rodziców transpłciowych osób niepełnoletnich, stworzone we współpracy z Fundacją Magovox. 
@@ -53,6 +57,8 @@ Publikację matronatem objęły Fundacja SEXED.PL, Fundacja Growspace, Fundacja 
 
 ### Transpłciowość w mediach. Wytyczne dotyczące odpowiedzialnej pracy dziennikarskiej.
 
+skrót: Pierwsze w Polsce wytyczne dla osób tworzących treści o transpłciowości – od podstawowych informacji po tematy budzące największe kontrowersje.
+
 ![Okładka publikacji "Transpłciowość w mediach. Wytyczne dotyczące odpowiedzialnej pracy dziennikarskiej."](/media/img/okladka-transplciowosc-w-mediach.png)
 
 „Transpłciowość w mediach. Wytyczne dotyczące odpowiedzialnej pracy dziennikarskiej” to pierwsza tego typu publikacja w Polsce. Opierając się na kompetencjach kilkunastu osób dziennikarskich doświadczonych w tworzeniu materiałów o transpłciowości oraz ekspertyzie samych osób transpłciowych stworzyłyśmy kompendium wiedzy na każdą okazję.  
@@ -68,6 +74,8 @@ Matronatu publikacji udzieliły m.in. Oko.Press, Krytyka Polityczna, Gazeta.pl, 
 :::broszura id=poradnik-lekarze-poz url=/media/docs/autorskie/poradnik-dla-lekarzy-poz.pdf
 
 ### Wsparcie medyczne osób transpłciowych. Poradnik dla lekarzy POZ.
+
+skrót: Najważniejsze informacje o opiece zdrowotnej nad osobami transpłciowymi dla lekarzy POZ i innych pracowników ochrony zdrowia.
 
 ![Okładka publikacji "Wsparcie medyczne osób transpłciowych. Poradnik dla lekarzy POZ."](/media/img/okladka-poradnik-dla-lekarzy-poz.png)
 
@@ -89,6 +97,8 @@ Publikacja powstała we współpracy z Grupą Stonewall w ramach inkubatora „W
 
 ### Transpłciowa młodzież w szkole. Podstawy prawne w pytaniach i odpowiedziach.
 
+skrót: Odpowiedzi Grupy Prawnej Stowarzyszenia Lambda Warszawa na najczęstsze pytania o prawa transpłciowej młodzieży w szkole.
+
 ![Okładka publikacji "Transpłciowa młodzież w szkole. Podstawy prawne w pytaniach i odpowiedziach."](/media/img/okladka-szkola-podstawy-prawne.png)
 
 W tej broszurze znajdziesz opracowane przez Grupę Prawną Stowarzyszenia Lambda Warszawa odpowiedzi na na najczęstsze pytania związane z prawnymi aspektami obecności transpłciowej młodzieży w szkołach.
@@ -108,6 +118,8 @@ Publikacja powstała we współpracy z Grupą Stonewall.
 
 ### Eksplorować do krwi. Analiza metod „terapii konwersyjnych” transpłciowości
 
+skrót: Pierwsza w Polsce publikacja o współczesnych „terapiach konwersyjnych” osób transpłciowych i ich międzynarodowym kontekście.
+
 wariant: id=eksplorowac-do-krwi-pl url=/media/docs/autorskie/eksplorować-do-krwi.pdf nazwa="wersja polska"
 wariant: id=eksplorowac-do-krwi-en url=/media/docs/autorskie/exploring-till-they-bleed.pdf nazwa="wersja angielska"
 
@@ -126,6 +138,8 @@ Matronatu publikacji udzieliły m.in. Kampania Przeciw Homofobii, Miłość Nie 
 :::broszura id=transpraca-pracownicy url=/media/docs/autorskie/transpraca-poradnik-dla-pracownikow.pdf
 
 ### Trans/Praca. Poradnik dla pracowników
+
+skrót: Pierwszy w Polsce poradnik dla osób trans na rynku pracy: od szukania pracy, przez prawo pracy, po coming out w miejscu pracy.
 
 ![Okładka publikacji "Trans/Praca. Poradnik dla pracowników"](/media/img/okladka-transpraca-poradnik-dla-pracownikow.png)
 
@@ -147,6 +161,8 @@ Publikacja wydana we współpracy z Grupą Stonewall.
 :::broszura id=transpraca-pracodawcy url=/media/docs/autorskie/transpraca-poradnik-dla-pracodawcow.pdf
 
 ### Trans/Praca. Poradnik dla pracodawców
+
+skrót: Poradnik dla pracodawców, managerów i działów HR, którzy chcą tworzyć miejsce pracy przyjazne osobom transpłciowym.
 
 ![Okładka publikacji "Trans/Praca. Poradnik dla pracodawcow"](/media/img/okladka-transpraca-poradnik-dla-pracodawcow.png)
 
@@ -171,6 +187,8 @@ Publikacja wydana we współpracy z Grupą Stonewall.
 :::broszura id=pierwsze-kroki-ulotka stan=0 url=/media/docs/autorskie/pierwsze-kroki-ulotka.pdf
 
 ### Ulotka "Pierwsze kroki w tranzycji medycznej"
+
+skrót: Ściąga z podstawowymi informacjami o diagnostyce i terapii hormonalnej w Polsce, z planerem tranzycji i listą organizacji pomocowych.
 
 ![Pierwsza strona ulotki "Pierwsze kroki w tranzycji medycznej"](/media/img/okladka-pierwsze-kroki-ulotka.png)
 

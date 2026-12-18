@@ -5,11 +5,12 @@ namespace App\Markdown;
 use Illuminate\Support\Str;
 
 /**
- * :::broszura id=… url=… [stan=N] – kafel z okładką, który po kliknięciu otwiera okno z opisem.
+ * :::broszura id=… url=… [stan=N] – kafel z okładką i przyciskami „Więcej”, „Pobierz”, „Zamów”.
  *
  * Pierwszy obrazek w bloku staje się okładką na kaflu, cała reszta treści
- * (tytuł, opis) trafia do okna <dialog>. Pod tytułem automatycznie
- * renderowane są przyciski „Pobierz” i „Zamów wersję fizyczną”.
+ * (tytuł, opis) trafia do okna <dialog>, otwieranego okładką lub „Więcej”.
+ * Pod tytułem w oknie także renderowane są przyciski „Pobierz” i „Zamów wersję fizyczną”.
+ * Przy kilku wariantach na kaflu pojawia się <select> przełączający przyciski.
  *
  * Parametry (w tagu albo w linii wariantu):
  * - id    – stały identyfikator, używany przez koszyk i do powiązania z API;
@@ -24,6 +25,11 @@ use Illuminate\Support\Str;
  *
  *     wariant: id=… url=… nazwa="wersja polska"
  *     wariant: id=… url=… nazwa="wersja angielska" stan=0
+ *
+ * Krótki opis na kafel (1–2 zdania) – w osobnym akapicie, zostanie usunięty
+ * z treści okna (pełny opis zostaje w oknie):
+ *
+ *     skrót: Przewodnik po transpłciowości dla osób nastoletnich.
  */
 class Booklet extends Alert
 {
@@ -36,7 +42,7 @@ class Booklet extends Alert
         $main = $this->params($tokens[$idx]->info);
         $variants = [];
 
-        $title = $src = $alt = '';
+        $title = $src = $alt = $short = '';
         $headingClose = null;
         $close = 'container_' . $this->name . '_close';
 
@@ -47,6 +53,13 @@ class Booklet extends Alert
                 $headingClose = $tokens[$i + 2];
             }
             if ($t->type !== 'inline') {
+                continue;
+            }
+            // akapit „skrót: …” – krótki opis na kafel, usuwamy z treści okna
+            if (!$short && preg_match('/^skrót:\s*(.+)$/su', trim($t->content), $m)) {
+                $short = trim($m[1]);
+                $t->children = [];
+                $tokens[$i - 1]->hidden = $tokens[$i + 1]->hidden = true;
                 continue;
             }
             // linie „wariant: …” – zbieramy i usuwamy z treści
@@ -78,18 +91,39 @@ class Booklet extends Alert
         $id = 'okno-' . Str::slug($title);
         $e  = fn($s) => htmlspecialchars($s, ENT_QUOTES);
 
+        // przyciski na kaflu: Więcej + (Pobierz, Zamów) dla każdego wariantu;
+        // widoczny jest tylko wariant wybrany w menu; bez wariantów zostaje
+        // puste miejsce tej samej wysokości, żeby kafle miały jednakowy rozmiar
+        $select = '<div class="broszura-wybor-miejsce" aria-hidden="true"></div>';
+        $tile = '<button type="button" class="przycisk przycisk-drugorzedny" commandfor="' . $id . '" command="show-modal" aria-haspopup="dialog">Więcej</button>';
+
         if ($variants) {
             $buttons = '<div class="broszura-warianty">';
-            foreach ($variants as $v) {
+            // menu jak wybór języka/motywu w nagłówku (hover-trigger + radio-label)
+            $labels = array_map(fn($n, $v) => Str::ucfirst($v['nazwa'] ?? 'wariant ' . ($n + 1)), array_keys($variants), $variants);
+            $options = '';
+            foreach ($variants as $n => $v) {
                 $name = $v['nazwa'] ?? '';
+                $vTitle = $name ? "$title – $name" : $title;
                 $buttons .= '<div class="broszura-wariant">'
                     . ($name ? '<span class="broszura-wariant-nazwa">' . $e(Str::ucfirst($name)) . '</span>' : '')
-                    . $this->buttons($v, $name ? "$title – $name" : $title, $e)
+                    . $this->buttons($v, $vTitle, $e)
                     . '</div>';
+                $options .= '<input class="broszura-wybor-radio" type="radio" name="' . $id . '-wariant" id="' . $id . '-wariant-' . $n . '" value="' . $n . '"' . ($n === 0 ? ' checked' : '') . '>'
+                    . '<label for="' . $id . '-wariant-' . $n . '" class="radio-label broszura-wybor-opcja" role="menuitemradio">' . $e($labels[$n]) . '</label>';
+                $tile .= $this->buttons($v, $vTitle, $e, true, $n);
             }
             $buttons .= '</div>';
+            $select = '<div class="broszura-wybor hover-trigger">'
+                . '<button type="button" class="broszura-wybor-przycisk" aria-haspopup="true" aria-label="Wariant publikacji: ' . $e($title) . '">'
+                . '<span data-pole="wariant">' . $e($labels[0]) . '</span>'
+                . '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>'
+                . '</button>'
+                . '<div class="broszura-wybor-menu hover-target" role="menu">' . $options . '</div>'
+                . '</div>';
         } else {
             $buttons = $this->buttons($main, $title, $e);
+            $tile .= $this->buttons($main, $title, $e, true);
         }
 
         // przyciski lądują tuż pod tytułem
@@ -104,6 +138,10 @@ class Booklet extends Alert
         <button type="button" class="broszura-okladka" commandfor="$id" command="show-modal" aria-haspopup="dialog">
         <img src="{$e($src)}" alt="{$e($alt)}" loading="lazy">
         </button>
+        <p class="broszura-tytul">{$e($title)}</p>
+        <p class="broszura-skrot">{$e($short)}</p>
+        $select
+        <div class="broszura-akcje">$tile</div>
         <dialog id="$id" class="broszura-okno" closedby="any">
         <button type="button" class="broszura-zamknij" commandfor="$id" command="close" aria-label="Zamknij">×</button>
         <div class="broszura-tresc">
@@ -127,8 +165,12 @@ class Booklet extends Alert
 
     /**
      * Przyciski jednej pozycji (publikacji lub wariantu): Pobierz, Zamów, Powiadom
+     *
+     * $short   – krótkie etykiety (na kafel),
+     * $variant – numer wariantu na kaflu; wszystkie poza pierwszym ukryte,
+     *            przełączane przez .broszura-wybor (main.js).
      */
-    protected function buttons(array $p, string $title, callable $e): string
+    protected function buttons(array $p, string $title, callable $e, bool $short = false, ?int $variant = null): string
     {
         $pubId = $p['id'] ?? null;
         $url   = $p['url'] ?? null;
@@ -137,12 +179,16 @@ class Booklet extends Alert
         $html = $url ? '<a href="' . $e($url) . '" class="przycisk">Pobierz</a>' : '';
 
         if ($pubId) {
-            $html .= '<button type="button" class="przycisk broszura-zamow" data-akcja="zamow"' . ($stan === 0 ? ' hidden' : '') . '>Zamów wersję fizyczną</button>'
-                   . '<button type="button" class="przycisk przycisk-drugorzedny" data-akcja="powiadom"' . ($stan === 0 ? '' : ' hidden') . '>Powiadom, gdy będzie dostępne</button>';
+            $html .= '<button type="button" class="przycisk broszura-zamow" data-akcja="zamow"' . ($stan === 0 ? ' hidden' : '') . '>' . ($short ? 'Zamów' : 'Zamów wersję fizyczną') . '</button>'
+                   . '<button type="button" class="przycisk przycisk-drugorzedny" data-akcja="powiadom"' . ($stan === 0 ? '' : ' hidden') . '>' . ($short ? 'Powiadom' : 'Powiadom, gdy będzie dostępne') . '</button>';
             $data = ' data-id="' . $e($pubId) . '" data-tytul="' . $e($title) . '"' . ($stan !== null ? " data-stan=\"$stan\"" : '');
         } else {
             $data = '';
             $html .= '<!-- UWAGA: brak parametru id – brak przycisku zamówienia -->';
+        }
+
+        if ($variant !== null) {
+            $data .= " data-wariant=\"$variant\"" . ($variant > 0 ? ' hidden' : '');
         }
 
         return "<p class=\"broszura-przyciski\"$data>$html</p>";
