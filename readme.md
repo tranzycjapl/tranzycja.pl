@@ -9,10 +9,10 @@ Treść witryny jest budowana z plików markdown. Zmiana tych plików w repozyto
 Wspomniane pliki markdown znajdują się w kilku folderach – każdy z nich odpowiada za inny rodzaj treści:
 
 * [Krok po kroku](source/_krok_po_kroku/) – wpisy przeprowadzające krok po kroku przez różne aspekty procesu tranzycji, wylistowane w wg pola `kolejnosc` we frontmatterze
-* [Publikacje](source/_publikacje/) – artykuły, poradniki, eseje, świadectwa, tłumaczenia, opisy doświadczeń i inne dłuższe publikacje na rożne tematy związane z tranzycją, wylistowane od najnowszych
-* [Publikacje EN](source/_publications/) – jak wyżej, ale obcojęzyczne, na razie nie wylistowane, ale można je zalinkować
+* [Artykuły](source/_publikacje/) – artykuły, poradniki, eseje, świadectwa, tłumaczenia, opisy doświadczeń i inne dłuższe publikacje na rożne tematy związane z tranzycją, wylistowane od najnowszych
+* [Artykuły EN / Articles](source/_publications/) – jak wyżej, ale obcojęzyczne, na razie nie wylistowane, ale można je zalinkować
 * [Aktualności](source/_aktualnosci/) – krótkie formy informacyjne dotyczące bieżących wydarzeń lub rozwoju projektu, wylistowane od najnowszych
-* [Strony](source/_strony/) – dodatkowe podstrony, nie są nigdzie wylistowane, ale można je zalinkować, np. w stopce
+* [Strony](source/_strony/) – dodatkowe podstrony (m.in. [Publikacje](source/_strony/nasze-publikacje.md) – nasze broszury i poradniki, pod adresem `/strony/nasze-publikacje`), nie są nigdzie wylistowane, ale można je zalinkować, np. w stopce
 * [Wsparcie](source/_wsparcie/) – wpisy przedstawiające różne możliwości wsparcia projektu tranzycja.pl, wylistowane w wg pola `kolejnosc` we frontmatterze
 
 Każdy plik odpowiada pojedynczej podstronie, jego nazwa jest końcówką adresu url, a tytuł jest automatycznie wyciągany z nagłówka 1. poziomu (dlatego każdy plik powinien mieć dokładnie jeden taki nagłówek). Z nagłówków jest też automatycznie generowany spis treści (nie dotyczy stron i aktualności).

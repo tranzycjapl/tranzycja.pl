@@ -60,11 +60,11 @@ permalink: index.html
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="inline mr-2 h-9 sm:h-10 align-middle -mt-8 -mb-8">
                     <path d="M14.62,2.74A5.64,5.64,0,0,0,10,5.14a5.61,5.61,0,0,0-8.57-.75V17.52A5.64,5.64,0,0,1,10,18.3a5.64,5.64,0,0,1,8.57-.78V4.39A5.61,5.61,0,0,0,14.62,2.74ZM4.44,13v-7A2.32,2.32,0,0,1,5,5.59,3.9,3.9,0,0,1,9,6.76v6.93a8.68,8.68,0,0,0-3.61-.79C5.07,12.9,4.75,12.92,4.44,13Zm11.14,0c-.31,0-.63,0-1,0a8.62,8.62,0,0,0-3.62.8V6.78a3.89,3.89,0,0,1,4-1.19,2.32,2.32,0,0,1,.6.34Z" />
                 </svg>
-                <span class="align-middle">Publikacje</span>
+                <span class="align-middle">Artykuły</span>
             </h1>
             <p class="inline-block">
                 <a href="/publikacje" class="border-b-0 font-heading font-bold tracking-wider">
-                    Więcej publikacji
+                    Więcej artykułów
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 inline-block align-middle mb-1 mr-1">
                         <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                     </svg>
@@ -90,7 +90,7 @@ permalink: index.html
             @if(count($publikacje) < 2)
                 <li class="slider-item hidden sm:flex flex-1 md:w-auto md:flex align-stretch-shrink mx-2">
                     <div class="placeholder excerpt-card flex-grow flex justify-center items-center text-center">
-                        <span>Już niedługo pojawi się tu więcej publikacji!</span>
+                        <span>Już niedługo pojawi się tu więcej artykułów!</span>
                     </div>
                 </li>
             @endif

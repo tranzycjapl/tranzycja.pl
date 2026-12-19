@@ -73,16 +73,16 @@ return $yaml_config + [
         'en' => [
             'items' => [
                 '/en#about-us' => 'About us',
-                '/en/publications' => 'Publications',
+                '/en/publications' => 'Articles',
                 '/en/support' => '*Support us!'
             ],
         ], 
         'pl' => [
             'items' => [
                 '/krok-po-kroku' => 'Krok po kroku',
-                '/publikacje' => 'Publikacje',
+                '/publikacje' => 'Artykuły',
                 '/#faq' => 'FAQ',
-                '/strony/broszury' => 'Broszury',
+                '/strony/nasze-publikacje' => 'Publikacje',
                 '/mapa' => '*Mapa',
                 '/wsparcie' => '*Wesprzyj nas!'
             ],

@@ -1,10 +1,10 @@
-# Broszury
+# Nasze publikacje
 
-Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+W tej sekcji znajdziesz przygotowane przez nas publikacje – zarówno w formie ulotek, broszur, jak i ponadstustronnicowych opracowań. Niezależnie od formy, są one tworzone przy współudziale osób eksperckich i na podstawie rzetelnych źródeł.
 
-Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+Wszystkie materiały dostępne są do pobrania całkowicie za darmo, możesz też zamówić ich fizyczne kopie – za pokryciem kosztów przesyłki i płatności.
 
-## Dłuższe publikacje
+## Dłuższe opracowania
 
 ::::kafelki
 

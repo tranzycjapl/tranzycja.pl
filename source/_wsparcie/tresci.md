@@ -8,8 +8,8 @@ Tranzycja.pl jest oddolnie tworzoną bazą wiedzy na temat transpłciowości i t
 Publikujemy artykuły na każdy temat dotyczący transpłciowości oraz osób transpłciowych. Ponieważ treści są przygotowywane przez różne osoby, wypracowaliśmy zbiór zaleceń i wskazówek, dzięki którym staramy się utrzymać stały wysoki poziom tworzonych materiałów.
 
 W zależności od formy i tematu tekstu, może on trafić do 3 różnych kategorii:
-- artykuły przekazujące ogólne informacje na temat transpłciowości i tranzycji (dział **Krok po kroku** oraz część tekstów z działu **Publikacje**)
-- artykuły osobiste, wywiady, eseje, świadectwa, tłumaczenia, personalne opisy doświadczeń (dział **Publikacje**)
+- artykuły przekazujące ogólne informacje na temat transpłciowości i tranzycji (dział **Krok po kroku** oraz część tekstów z działu **Artykuły**)
+- artykuły osobiste, wywiady, eseje, świadectwa, tłumaczenia, personalne opisy doświadczeń (dział **Artykuły**)
 - krótkie formy informacyjne, teksty związane z aktualnymi wydarzeniami/sytuacją, informacje o rozwoju projektu (dział **Aktualności**)
 
 ## 1. Informacje ogólne
@@ -40,7 +40,7 @@ Nie będziemy publikować treści wspierających seksizm, homofobię, transfobi�
 
 :::
 
-## 2. Publikacje i poradniki pod brandem tranzycja.pl
+## 2. Teksty, artykuły i poradniki pod brandem tranzycja.pl
 
 :::spoiler 1. Wszystkie zawarte w artykule informacje medyczne muszą posiadać rzetelne źródło.
 
@@ -66,7 +66,7 @@ Nie ograniczamy długości tekstów, niezależnie jednak od ich długości, każ
 
 :::
 
-## 3. Publikacje osobiste, autorskie
+## 3. Treści osobiste, autorskie
 
 Teksty te mogą być znacznie luźniejsze niż teksty z pierwszej kategorii i nie muszą spełniać aż tak wyśrubowanych kategorii.
 

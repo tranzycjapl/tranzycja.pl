@@ -22,7 +22,7 @@ pages:
   news: News
   stepByStep: Transition step by step
   support: Support
-  publications: Publications
+  publications: Articles
   404:
     title: Page not found
     paragraph: The page with the given address does not exist. Please visit the home page - you will surely find something interesting there!
