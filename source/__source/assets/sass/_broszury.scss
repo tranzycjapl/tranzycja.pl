@@ -75,7 +75,7 @@
 // skrót bez przycinania – inaczej „Więcej »” na końcu mogłoby zniknąć;
 // min. 4 linie, a w rzędzie kafle i tak się wyrównują (przyciski na dole)
 .broszura-skrot {
-    margin: 0;
+    margin: 0 0 .5rem; // na mobilnych odstęp od przycisków
     @apply .text-gray-700;
     @include dark {
         @apply .text-gray-400;
@@ -83,6 +83,7 @@
     @screen lg {
         line-height: 1.4;
         min-height: 4 * 1.4em;
+        margin-bottom: 0;
         @apply .text-xs;
     }
 }
@@ -117,7 +118,7 @@
 .broszura-dol {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .375rem;
+    gap: .5rem;
     margin-top: auto; // na tabletach przyciski w rzędzie kafli na jednej wysokości
     .broszura-akcje {
         grid-column: 1 / -1;
@@ -129,8 +130,11 @@
 .przycisk.broszura-wiecej-przycisk { // .przycisk – żeby wygrać z button.przycisk { font: inherit }
     grid-column: 2; // przy braku wariantów też po prawej
     margin: 0;
-    height: 2rem;
-    line-height: 2rem;
+    display: flex; // tekst wyśrodkowany w pionie
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem; // tyle co .broszura-akcje .przycisk na mobilnych
+    line-height: 1.25;
     padding: 0 .125rem;
     text-align: center;
     font-weight: 600;
@@ -141,7 +145,7 @@
 }
 // wybór wariantu (lub puste miejsce) razem z przyciskami przy dolnej krawędzi
 // kafla – nadmiar miejsca w wyższym rzędzie idzie nad wybór, a nie pod niego
-.broszura-wybor-miejsce, .broszura-wybor {
+.broszura-wybor-miejsce {
     margin-top: auto;
 }
 .broszura-wybor-miejsce {
@@ -156,6 +160,11 @@
 .broszura-wybor {
     position: relative;
     height: 2rem;
+    align-self: center; // na mobilnych w pionie na środku względem wyższego „Więcej”
+    @screen lg {
+        margin-top: auto; // tu .broszura-dol ma display: contents – wybór przy przyciskach
+        align-self: stretch; // element kolumny flex w .broszura – na całą szerokość kafla
+    }
 }
 .broszura-wybor-przycisk {
     display: flex;
@@ -245,7 +254,10 @@
     // każdy przycisk na pół szerokości kafla (ukryte nie zajmują miejsca)
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .375rem;
+    gap: .5rem;
+    @screen lg {
+        gap: .375rem;
+    }
     .broszura-przyciski {
         display: contents;
         &[hidden] {
@@ -254,15 +266,23 @@
     }
     .przycisk {
         margin: 0;
-        height: 2rem; // tyle co .broszura-wybor
-        line-height: 2rem;
+        display: flex; // tekst wyśrodkowany w pionie
+        align-items: center;
+        justify-content: center;
+        height: 2.5rem;
+        line-height: 1.25;
         padding: 0 .125rem;
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
         text-align: center;
         font-weight: 600; // <a> i <button> mają różne domyślne grubości
         @apply .text-sm;
+        @screen lg {
+            height: 2rem; // tyle co .broszura-wybor
+        }
+        &[hidden] {
+            display: none; // display: flex wyżej wygrałby z .przycisk[hidden]
+        }
     }
 }
 .broszura-okladka {
