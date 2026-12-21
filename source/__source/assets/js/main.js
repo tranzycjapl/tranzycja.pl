@@ -1,7 +1,8 @@
 import smoothscroll from 'smoothscroll-polyfill';
 import 'smoothscroll-anchor-polyfill';
-import './koszyk';
-import './broszury';
+import './cart';
+import './booklets';
+import './order';
 
 smoothscroll.polyfill();
 

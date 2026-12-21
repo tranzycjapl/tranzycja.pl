@@ -1,0 +1,435 @@
+// Order page /zamow/: steps, cart, shipping and payment forms.
+// Markup: source/zamow.blade.php, logic: assets/js/order.js.
+// The quantity stepper (.quantity) and the hidden live region (.cart-announcer) come from _booklets.scss.
+
+.order {
+    max-width: 50rem;
+    [hidden] {
+        display: none !important;
+    }
+    h1 {
+        margin-bottom: 1.5rem;
+    }
+    h2 {
+        margin: 0 0 1rem;
+        @apply .text-2xl;
+        &:focus {
+            outline: none;
+        }
+        &:focus-visible {
+            outline: 3px solid theme('colors.indigo.600');
+            outline-offset: 4px;
+        }
+    }
+    // steps get focus on a step change (order.js), the outline is not needed there
+    section[data-step]:focus {
+        outline: none;
+    }
+    h3, legend {
+        margin: 0 0 .75rem;
+        padding: 0;
+        @apply .text-lg;
+        @apply .font-bold;
+    }
+    // group titles stand out from the fields' labels
+    .order-group > legend, .order-group > h3 {
+        margin-bottom: 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 1px solid theme('colors.gray.300'); // same as the .order-table rows
+        @apply .text-xl;
+        @apply .text-indigo-700;
+        @include dark {
+            border-color: theme('colors.gray.700');
+            @apply .text-purple-300;
+        }
+    }
+}
+
+/* --- step bar --- */
+
+.order-steps {
+    display: none; // on mobile replaced by „Krok 2 z 3 · Dostawa”
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    counter-reset: none;
+    @screen sm {
+        display: flex;
+        gap: .5rem;
+    }
+    li {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        margin: 0;
+        padding: 0 0 .5rem;
+        border-bottom: 3px solid theme('colors.gray.400');
+        @apply .text-gray-600;
+        &::before {
+            content: none;
+        }
+        @include dark {
+            border-color: theme('colors.gray.700');
+            @apply .text-gray-500;
+        }
+    }
+    li.is-done {
+        border-color: theme('colors.indigo.300');
+        @apply .text-gray-700;
+        @include dark {
+            border-color: theme('colors.indigo.800');
+            @apply .text-gray-400;
+        }
+    }
+    li[aria-current="step"] {
+        border-color: theme('colors.indigo.600');
+        @apply .font-bold;
+        @apply .text-indigo-800;
+        @include dark {
+            border-color: theme('colors.indigo.400');
+            @apply .text-indigo-200;
+        }
+    }
+    // previous steps and the next one are links
+    a {
+        color: inherit;
+        border-bottom: 0;
+        text-decoration: none;
+        &:hover, &:focus-visible {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        &:focus-visible {
+            outline: 3px solid theme('colors.indigo.600');
+            outline-offset: 2px;
+            @apply .rounded;
+        }
+    }
+}
+.order-steps-mobile {
+    margin: -1rem 0 1.5rem;
+    @apply .text-sm;
+    @apply .font-bold;
+    @apply .text-indigo-800;
+    @include dark {
+        @apply .text-indigo-200;
+    }
+    @screen sm {
+        display: none;
+    }
+}
+
+/* --- shared --- */
+
+.order-group {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem;
+    border: 0;
+    min-width: 0;
+    @apply .rounded-lg;
+    @apply .bg-gray-100;
+    @include dark {
+        @apply .bg-gray-800;
+    }
+    // a legend in a fieldset with a background sits on the border unless floated
+    > legend {
+        float: left;
+        width: 100%;
+        + * {
+            clear: both;
+        }
+    }
+}
+.order-field {
+    margin-bottom: 1rem;
+    &:last-child {
+        margin-bottom: 0;
+    }
+    label {
+        display: block;
+        margin-bottom: .25rem;
+        @apply .font-semibold;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"] {
+        display: block;
+        width: 100%;
+        padding: .5rem .75rem;
+        @apply .rounded-lg;
+        @apply .border;
+        @apply .border-gray-400;
+        @apply .bg-white;
+        @include dark {
+            @apply .bg-gray-900;
+            @apply .border-gray-600;
+        }
+        &[aria-invalid="true"] {
+            border-color: theme('colors.red.600');
+            box-shadow: 0 0 0 1px theme('colors.red.600');
+            @include dark {
+                border-color: theme('colors.red.400');
+                box-shadow: 0 0 0 1px theme('colors.red.400');
+            }
+        }
+    }
+}
+.order-fields-row {
+    @screen sm {
+        display: flex;
+        gap: 1rem;
+        > .order-field {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        > .order-field-postcode {
+            flex: 0 0 9rem;
+        }
+    }
+}
+.order-field-donation {
+    margin-top: 1rem;
+    max-width: 14rem;
+}
+.order-hint {
+    margin: .25rem 0 0;
+    @apply .text-sm;
+    @apply .text-gray-700;
+    @include dark {
+        @apply .text-gray-400;
+    }
+}
+.order-error {
+    margin: .25rem 0 0;
+    @apply .text-sm;
+    @apply .font-semibold;
+    @apply .text-red-700;
+    @include dark {
+        @apply .text-red-400;
+    }
+    &:empty {
+        display: none;
+    }
+}
+.order-notice {
+    padding: 1rem;
+    @apply .rounded-lg;
+    @apply .bg-yellow-100;
+    @apply .text-gray-900;
+}
+.order-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 1.5rem;
+    .przycisk {
+        text-align: center;
+    }
+    @media (max-width: 639px) {
+        flex-direction: column;
+        align-items: stretch;
+        .przycisk {
+            margin-right: 0;
+        }
+    }
+}
+// "Back" on the left, "Next" on the right; on mobile "Next" on top
+.order-buttons-nav {
+    justify-content: space-between;
+    .przycisk:last-child {
+        margin-right: 0;
+    }
+    @media (max-width: 639px) {
+        flex-direction: column-reverse;
+    }
+}
+
+/* --- cart --- */
+
+.order-items {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+.order-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid theme('colors.gray.400');
+    @include dark {
+        border-color: theme('colors.gray.700');
+    }
+    &::before {
+        content: none;
+    }
+    &:first-child {
+        border-top: 1px solid theme('colors.gray.400');
+        @include dark {
+            border-color: theme('colors.gray.700');
+        }
+    }
+    .quantity input {
+        width: 3.5rem;
+        font-size: 1rem;
+    }
+    .quantity-button {
+        width: 2.25rem;
+        height: 2.25rem;
+        font-size: 1.25rem;
+    }
+}
+.order-item-title {
+    flex: 1 1 16rem;
+    @apply .font-semibold;
+}
+.order-remove {
+    padding: .25rem .5rem;
+    cursor: pointer;
+    text-decoration: underline;
+    @apply .bg-transparent;
+    @apply .text-indigo-700;
+    @apply .rounded;
+    &:hover {
+        @apply .text-indigo-900;
+    }
+    @include dark {
+        @apply .text-indigo-300;
+        &:hover {
+            @apply .text-indigo-200;
+        }
+    }
+}
+
+/* --- choice cards (shipping, payment) and donations --- */
+
+.order-cards {
+    display: grid;
+    gap: .5rem;
+    @screen sm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.order-card, .order-donation {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    cursor: pointer;
+    @apply .rounded-lg;
+    @apply .border-2;
+    @apply .border-gray-300;
+    @apply .bg-white;
+    @include dark {
+        @apply .border-gray-700;
+        @apply .bg-gray-900;
+    }
+    &:hover {
+        @apply .border-indigo-400;
+    }
+    &:focus-within {
+        outline: 3px solid theme('colors.indigo.600');
+        outline-offset: 2px;
+    }
+    // checked: :has, with a fallback – older browsers still show the radio dot
+    &:has(input:checked) {
+        @apply .border-indigo-600;
+        @apply .bg-indigo-100;
+        @include dark {
+            @apply .border-indigo-400;
+            @apply .bg-gray-800;
+        }
+    }
+    input {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        accent-color: theme('colors.indigo.600');
+    }
+}
+.order-card {
+    padding: .875rem 1rem;
+}
+.order-card-name {
+    flex: 1;
+    @apply .font-semibold;
+}
+.order-card-price {
+    white-space: nowrap;
+}
+.order-donations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .75rem;
+}
+.order-donation {
+    padding: .5rem .875rem;
+}
+.order-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-top: .75rem;
+    &:first-child {
+        margin-top: 0;
+    }
+    input {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin-top: .25rem;
+        accent-color: theme('colors.indigo.600');
+    }
+    + .order-error {
+        margin-left: 1.875rem;
+    }
+}
+
+/* --- summary --- */
+
+.order-table { // overrides the global table style from _base.scss
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-collapse: collapse;
+    border-radius: 0;
+    background: transparent;
+    @include dark {
+        background: transparent;
+    }
+    th, td {
+        padding: .5rem 0;
+        vertical-align: top;
+        font-size: 1rem;
+        border-top: 0;
+        border-left: 0 !important;
+        border-bottom: 1px solid theme('colors.gray.300');
+        @include dark {
+            border-color: theme('colors.gray.700');
+        }
+    }
+    th {
+        text-align: left;
+        font-weight: normal;
+        padding-right: 1rem;
+    }
+    td {
+        text-align: right;
+        white-space: nowrap;
+    }
+    tfoot th, tfoot td {
+        border-bottom: 0;
+        padding-top: .75rem;
+        @apply .text-lg;
+        @apply .font-bold;
+    }
+}
+.order-shipping-summary {
+    margin: 1rem 0 0;
+    @apply .text-sm;
+    a {
+        margin-left: .5rem;
+        white-space: nowrap;
+    }
+}

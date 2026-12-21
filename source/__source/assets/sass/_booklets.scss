@@ -1,23 +1,23 @@
-// Broszury: kafle (:::broszura / ::::kafelki), okno z opisem, wybór wariantu,
-// koszyk i jego okienka. Markup: app/markdown/Booklet.php, layouts/master_pl.blade.php.
+// Booklets: tiles (:::broszura / ::::kafelki), description dialog, variant picker,
+// the cart and its small dialogs. Markup: app/markdown/Booklet.php, layouts/master_pl.blade.php.
 
-/* --- kafle --- */
-.kafelki {
+/* --- tiles --- */
+.tiles {
     display: grid;
-    grid-template-columns: minmax(0, 1fr); // na urządzeniach mobilnych jedna kolumna
+    grid-template-columns: minmax(0, 1fr); // one column on mobile
     gap: 2.5rem;
-    margin: 1.5em -.5rem; // ujemny margines = padding kafla, okładki równo z tekstem
-    @screen md { // tablety: wygląd jak na mobilnych, ale dwie kolumny
+    margin: 1.5em -.5rem; // negative margin = tile padding, so covers line up with the text
+    @screen md { // tablets: mobile look, but two columns
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2.5rem 1.5rem;
     }
-    @screen lg { // ten sam próg co przełączenie menu
+    @screen lg { // same breakpoint as the menu switch
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: .75rem;
         margin: 1em -.625rem;
     }
 }
-.broszura {
+.booklet {
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -28,13 +28,13 @@
     @screen lg {
         padding: .625rem;
     }
-    // efekt na hoverze tylko na dużych ekranach – na mobilnych kafel się nie zmienia
+    // hover effect only on large screens – on mobile the tile does not change
     @screen lg {
         &:hover, &:focus-within {
             @apply .bg-gray-100;
             transform: scale(1.03);
             position: relative;
-            z-index: 1; // menu wariantów nad kaflami z następnego rzędu
+            z-index: 1; // variant menu above the tiles of the next row
             @include dark {
                 @apply .bg-gray-800;
             }
@@ -46,19 +46,19 @@
         }
     }
 }
-// na dużych ekranach tytuł i skrót mają stałą wysokość (przycięte do N linii),
-// a brak wyboru wariantu zastępuje puste miejsce – dzięki temu wszystkie kafle są równe;
-// na mobilnych i tabletach (poniżej lg) normalne rozmiary tekstu i kafle o dowolnej wysokości
-@mixin broszura-linie($linie, $wysokosc-linii) {
+// on large screens the title and summary have a fixed height (clamped to N lines),
+// and a missing variant picker is replaced by an empty placeholder – so all tiles are equal;
+// on mobile and tablets (below lg) normal text sizes and tiles of any height
+@mixin line-clamp($lines, $line-height) {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: $linie;
+    -webkit-line-clamp: $lines;
     overflow: hidden;
-    line-height: $wysokosc-linii;
-    height: $linie * $wysokosc-linii * 1em;
+    line-height: $line-height;
+    height: $lines * $line-height * 1em;
     margin: 0;
 }
-.broszura-tytul {
+.booklet-title {
     margin: .5rem 0 0;
     line-height: 1.3;
     @apply .text-xl;
@@ -68,14 +68,14 @@
         @apply .text-indigo-200;
     }
     @screen lg {
-        @include broszura-linie(3, 1.3);
+        @include line-clamp(3, 1.3);
         @apply .text-sm;
     }
 }
-// skrót bez przycinania – inaczej „Więcej »” na końcu mogłoby zniknąć;
-// min. 4 linie, a w rzędzie kafle i tak się wyrównują (przyciski na dole)
-.broszura-skrot {
-    margin: 0 0 .5rem; // na mobilnych odstęp od przycisków
+// the summary is not clamped – otherwise „Więcej »” at its end could disappear;
+// at least 4 lines, and tiles in a row line up anyway (buttons at the bottom)
+.booklet-summary {
+    margin: 0 0 .5rem; // on mobile: space above the buttons
     @apply .text-gray-700;
     @include dark {
         @apply .text-gray-400;
@@ -87,8 +87,8 @@
         @apply .text-xs;
     }
 }
-.broszura-wiecej {
-    display: none; // na mobilnych zamiast niego .broszura-wiecej-przycisk
+.booklet-more {
+    display: none; // on mobile replaced by .booklet-more-button
     @screen lg {
         display: inline;
     }
@@ -112,28 +112,28 @@
         @apply .text-indigo-300;
     }
 }
-// dół kafla na mobilnych: [wybór wariantu] [Więcej]
-//                         [Pobierz]        [Zamów]
-// na dużych ekranach .broszura-dol znika z układu, a „Więcej” jest linkiem w skrócie
-.broszura-dol {
+// tile footer on mobile: [variant picker] [Więcej]
+//                       [Pobierz]        [Zamów]
+// on large screens .booklet-footer drops out of the layout and „Więcej” is a link in the summary
+.booklet-footer {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .5rem;
-    margin-top: auto; // na tabletach przyciski w rzędzie kafli na jednej wysokości
-    .broszura-akcje {
+    margin-top: auto; // on tablets the buttons in a row of tiles are at the same height
+    .booklet-actions {
         grid-column: 1 / -1;
     }
     @screen lg {
         display: contents;
     }
 }
-.przycisk.broszura-wiecej-przycisk { // .przycisk – żeby wygrać z button.przycisk { font: inherit }
-    grid-column: 2; // przy braku wariantów też po prawej
+.przycisk.booklet-more-button { // .przycisk – to win over button.przycisk { font: inherit }
+    grid-column: 2; // on the right even without variants
     margin: 0;
-    display: flex; // tekst wyśrodkowany w pionie
+    display: flex; // text centred vertically
     align-items: center;
     justify-content: center;
-    height: 2.5rem; // tyle co .broszura-akcje .przycisk na mobilnych
+    height: 2.5rem; // same as .booklet-actions .przycisk on mobile
     line-height: 1.25;
     padding: 0 .125rem;
     text-align: center;
@@ -143,30 +143,30 @@
         display: none;
     }
 }
-// wybór wariantu (lub puste miejsce) razem z przyciskami przy dolnej krawędzi
-// kafla – nadmiar miejsca w wyższym rzędzie idzie nad wybór, a nie pod niego
-.broszura-wybor-miejsce {
+// the variant picker (or placeholder) sits with the buttons at the bottom edge
+// of the tile – extra space in a taller row goes above the picker, not below it
+.booklet-variant-placeholder {
     margin-top: auto;
 }
-.broszura-wybor-miejsce {
-    display: none; // na mobilnych kafle nie muszą być równe
+.booklet-variant-placeholder {
+    display: none; // on mobile the tiles need not be equal
     height: 2rem;
     @screen lg {
         display: block;
     }
 }
-// wybór wariantu – menu otwierane tylko kliknięciem (klasa .otwarte, broszury.js),
-// opcje z :checked + .radio-label jak w wyborze języka/motywu w nagłówku
-.broszura-wybor {
+// variant picker – the menu opens only on click (class .is-open, booklets.js),
+// options use :checked + .radio-label like the language/theme pickers in the header
+.booklet-variant {
     position: relative;
     height: 2rem;
-    align-self: center; // na mobilnych w pionie na środku względem wyższego „Więcej”
+    align-self: center; // on mobile vertically centred against the taller „Więcej”
     @screen lg {
-        margin-top: auto; // tu .broszura-dol ma display: contents – wybór przy przyciskach
-        align-self: stretch; // element kolumny flex w .broszura – na całą szerokość kafla
+        margin-top: auto; // here .booklet-footer has display: contents – picker next to the buttons
+        align-self: stretch; // a flex column item in .booklet – full tile width
     }
 }
-.broszura-wybor-przycisk {
+.booklet-variant-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -177,7 +177,7 @@
     background: transparent;
     cursor: pointer;
     @apply .rounded-md;
-    font-family: inherit; // ten sam krój co przyciski na kaflu
+    font-family: inherit; // same font as the tile buttons
     @apply .text-sm;
     @apply .font-semibold;
     @apply .text-gray-700;
@@ -198,7 +198,7 @@
         }
     }
 }
-.broszura-wybor-menu {
+.booklet-variant-menu {
     position: absolute;
     top: 100%;
     left: 0;
@@ -213,24 +213,24 @@
         @apply .bg-gray-800;
     }
     display: none;
-    .broszura-wybor.otwarte > & {
+    .booklet-variant.is-open > & {
         display: flex;
     }
 }
-.broszura-wybor-radio {
-    // ukryte wizualnie, ale osiągalne klawiaturą (strzałki w grupie radio)
+.booklet-variant-radio {
+    // visually hidden but keyboard reachable (arrow keys in the radio group)
     position: absolute;
     width: 1px;
     height: 1px;
     opacity: 0;
     pointer-events: none;
 }
-.broszura-wybor-opcja {
+.booklet-variant-option {
     display: flex;
     padding: .5rem .75rem;
     cursor: pointer;
     @apply .rounded-md;
-    font-family: inherit; // ten sam krój co przyciski na kaflu
+    font-family: inherit; // same font as the tile buttons
     @apply .text-sm;
     @apply .font-semibold;
     @apply .text-gray-700;
@@ -245,20 +245,20 @@
             @apply .text-indigo-300;
         }
     }
-    .broszura-wybor-radio:focus-visible + & {
+    .booklet-variant-radio:focus-visible + & {
         outline: 2px solid theme('colors.indigo.600');
         outline-offset: -2px;
     }
 }
-.broszura-akcje {
-    // każdy przycisk na pół szerokości kafla (ukryte nie zajmują miejsca)
+.booklet-actions {
+    // each button takes half of the tile width (hidden ones take no space)
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .5rem;
     @screen lg {
         gap: .375rem;
     }
-    .broszura-przyciski {
+    .booklet-buttons {
         display: contents;
         &[hidden] {
             display: none;
@@ -266,7 +266,7 @@
     }
     .przycisk {
         margin: 0;
-        display: flex; // tekst wyśrodkowany w pionie
+        display: flex; // text centred vertically
         align-items: center;
         justify-content: center;
         height: 2.5rem;
@@ -275,19 +275,19 @@
         white-space: nowrap;
         overflow: hidden;
         text-align: center;
-        font-weight: 600; // <a> i <button> mają różne domyślne grubości
+        font-weight: 600; // <a> and <button> have different default weights
         @apply .text-sm;
         @screen lg {
-            height: 2rem; // tyle co .broszura-wybor
+            height: 2rem; // same as .booklet-variant
         }
         &[hidden] {
-            display: none; // display: flex wyżej wygrałby z .przycisk[hidden]
+            display: none; // display: flex above would win over .przycisk[hidden]
         }
     }
 }
-.broszura-okladka {
+.booklet-cover {
     display: block;
-    width: 50%; // na mobilnych i tabletach (poniżej lg) okładka na pół szerokości kafla
+    width: 50%; // on mobile and tablets (below lg) the cover takes half of the tile width
     align-self: center;
     padding: 0;
     border: 0;
@@ -311,7 +311,7 @@
         @apply .rounded-lg;
     }
 }
-.broszura-okno, .okno-male {
+.booklet-dialog, .small-dialog {
     width: min(48rem, calc(100% - 2rem));
     max-height: calc(100vh - 2rem);
     padding: 0;
@@ -328,7 +328,7 @@
         @apply .text-gray-200;
     }
 }
-.broszura-tresc {
+.booklet-content {
     padding: 1.5rem;
     @screen lg {
         padding: 2.5rem;
@@ -347,7 +347,7 @@
         margin-top: 0;
     }
 }
-.broszura-zamknij {
+.booklet-close {
     position: sticky;
     top: .5rem;
     float: right;
@@ -366,12 +366,12 @@
         }
     }
 }
-body:has(.broszura-okno[open]) {
-    overflow: hidden; // bez przewijania strony pod oknem
+body:has(.booklet-dialog[open]) {
+    overflow: hidden; // no scrolling of the page under the dialog
 }
 
-/* --- koszyk --- */
-.koszyk-ikona {
+/* --- cart --- */
+.cart-icon {
     position: fixed;
     right: 1.5rem;
     bottom: 1.5rem;
@@ -386,7 +386,7 @@ body:has(.broszura-okno[open]) {
     @apply .text-white;
     @apply .shadow-xl;
     transition: transform .15s;
-    // tło koła na ::before, żeby tip (z-index: -1) mógł wysuwać się spod niego
+    // circle background on ::before, so the tip (z-index: -1) can slide out from under it
     &::before {
         content: '';
         position: absolute;
@@ -409,7 +409,7 @@ body:has(.broszura-okno[open]) {
         &::before {
             @apply .bg-indigo-800;
         }
-        .koszyk-tip-tekst {
+        .cart-tip-text {
             transform: translateX(0);
         }
     }
@@ -427,8 +427,8 @@ body:has(.broszura-okno[open]) {
         }
     }
 }
-// okno, które kończy się pod środkiem koła – tekst wysuwa się zza ikony
-.koszyk-tip {
+// a window ending under the centre of the circle – the text slides out from behind the icon
+.cart-tip {
     position: absolute;
     top: 50%;
     right: 50%;
@@ -438,7 +438,7 @@ body:has(.broszura-okno[open]) {
     pointer-events: none;
     @apply .rounded-full;
 }
-.koszyk-tip-tekst {
+.cart-tip-text {
     display: block;
     padding: .5rem 3.25rem .5rem 1rem;
     white-space: nowrap;
@@ -449,7 +449,7 @@ body:has(.broszura-okno[open]) {
     @apply .rounded-full;
     @apply .bg-gray-800;
     @apply .text-white;
-    transform: translateX(100%); // schowany pod kołem
+    transform: translateX(100%); // hidden under the circle
     transition: transform .3s ease-out;
     @include dark {
         @apply .bg-gray-100;
@@ -459,7 +459,7 @@ body:has(.broszura-okno[open]) {
         transition: none;
     }
 }
-.koszyk-licznik {
+.cart-count {
     position: absolute;
     top: -.25rem;
     right: -.25rem;
@@ -476,15 +476,15 @@ body:has(.broszura-okno[open]) {
     box-shadow: 0 0 0 2px theme('colors.indigo.600');
     z-index: 2;
 }
-.koszyk-ikona--dodano {
-    animation: koszyk-podskok .4s ease-out;
+.cart-icon--added {
+    animation: cart-bounce .4s ease-out;
 }
-@keyframes koszyk-podskok {
+@keyframes cart-bounce {
     0% { transform: scale(1); }
     40% { transform: scale(1.2); }
     100% { transform: scale(1); }
 }
-.koszyk-komunikat {
+.cart-announcer {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -492,10 +492,10 @@ body:has(.broszura-okno[open]) {
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
-.okno-male {
+.small-dialog {
     width: min(26rem, calc(100% - 2rem));
 }
-.okno-male-tresc {
+.small-dialog-content {
     padding: 1.5rem;
     h2 {
         margin: 0 0 .5rem;
@@ -519,14 +519,14 @@ body:has(.broszura-okno[open]) {
         }
     }
 }
-.okno-male-tytul {
+.small-dialog-title {
     margin: 0 0 1rem;
     @apply .text-gray-700;
     @include dark {
         @apply .text-gray-400;
     }
 }
-.okno-male-przyciski {
+.small-dialog-buttons {
     display: flex;
     flex-wrap: wrap;
     margin-top: 1rem;
@@ -534,7 +534,7 @@ body:has(.broszura-okno[open]) {
         margin-bottom: 0;
     }
 }
-.licznik-ilosci {
+.quantity {
     display: inline-flex;
     align-items: stretch;
     @apply .rounded-lg;
@@ -556,7 +556,7 @@ body:has(.broszura-okno[open]) {
         }
     }
 }
-.licznik-przycisk {
+.quantity-button {
     width: 2.75rem;
     font-size: 1.5rem;
     line-height: 1;
